@@ -130,7 +130,7 @@ print(max_sum_k([2,1,5,1,3,2,7,4], 3))  # Output: 13
 
 ---
 
-## 5. Variable Size Sliding Window (Brief Intro)
+##  Variable Size Sliding Window (Brief Intro)
 In this type:
 - The window size **changes dynamically**
 - We expand or shrink the window based on a **condition**
@@ -142,7 +142,7 @@ In this type:
 
 ---
 
-## 6. Example: Smallest Subarray with Sum ≥ Target
+##  Example: Smallest Subarray with Sum ≥ Target
 
 **Problem**
 - `target = 7`
@@ -241,7 +241,7 @@ print(smallest_subarray(7, [2,3,1,2,4,3]))  # Output: 2
 
 ---
 
-## 7. Summary
+##  Summary
 - **Fixed Window** → size is known
 - **Variable Window** → size depends on condition
 - Sliding Window turns **O(n²)** problems into **O(n)**
