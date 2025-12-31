@@ -59,6 +59,57 @@ In this type:
 ```
 
 <details>
+<summary>C Code (Click to expand)</summary>
+
+```c
+int maxSumK(int arr[], int n, int k) {
+    int sum = 0;
+    for(int i=0;i<k;i++) sum+=arr[i];
+    int maxSum = sum;
+    for(int i=k;i<n;i++){
+        sum += arr[i] - arr[i-k];
+        if(sum > maxSum) maxSum = sum;
+    }
+    return maxSum;
+}
+```
+</details>
+
+<details>
+<summary>C++ Code (Click to expand)</summary>
+
+```cpp
+int maxSumK(vector<int>& arr, int k) {
+    int sum = 0;
+    for(int i=0;i<k;i++) sum+=arr[i];
+    int maxSum = sum;
+    for(int i=k;i<arr.size();i++){
+        sum += arr[i] - arr[i-k];
+        maxSum = max(maxSum, sum);
+    }
+    return maxSum;
+}
+```
+</details>
+
+<details>
+<summary>Java Code (Click to expand)</summary>
+
+```java
+static int maxSumK(int[] arr, int k) {
+    int sum = 0;
+    for(int i=0;i<k;i++) sum+=arr[i];
+    int maxSum = sum;
+    for(int i=k;i<arr.length;i++){
+        sum += arr[i] - arr[i-k];
+        maxSum = Math.max(maxSum, sum);
+    }
+    return maxSum;
+}
+```
+</details>
+
+<details>
 <summary><b>Python Code (Click to expand)</b></summary>
 
 ```python
@@ -110,6 +161,60 @@ In this type:
 [1,2,4] → sum = 7 → size = 3
 [4,3] → sum = 7 → size = 2 #sum is greater than or equal to the target
 ```
+
+<details>
+<summary>C Code (Click to expand)</summary>
+
+```c
+int smallestSubarray(int arr[], int n, int target) {
+    int left=0,sum=0,minLen=INT_MAX;
+    for(int right=0;right<n;right++){
+        sum+=arr[right];
+        while(sum>=target){
+            minLen = (right-left+1<minLen)?right-left+1:minLen;
+            sum-=arr[left++];
+        }
+    }
+    return minLen;
+}
+```
+</details>
+
+<details>
+<summary>C++ Code (Click to expand)</summary>
+
+```cpp
+int smallestSubarray(vector<int>& arr, int target) {
+    int left=0,sum=0,minLen=INT_MAX;
+    for(int right=0;right<arr.size();right++){
+        sum+=arr[right];
+        while(sum>=target){
+            minLen = min(minLen, right-left+1);
+            sum-=arr[left++];
+        }
+    }
+    return minLen;
+}
+```
+</details>
+
+<details>
+<summary>Java Code (Click to expand)</summary>
+
+```java
+static int smallestSubarray(int target, int[] arr) {
+    int left=0,sum=0,minLen=Integer.MAX_VALUE;
+    for(int right=0;right<arr.length;right++){
+        sum+=arr[right];
+        while(sum>=target){
+            minLen=Math.min(minLen,right-left+1);
+            sum-=arr[left++];
+        }
+    }
+    return minLen;
+}
+```
+</details>
 
 <details>
 <summary><b>Python Code (Click to expand)</b></summary>
